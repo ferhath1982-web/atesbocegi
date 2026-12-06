@@ -76,30 +76,47 @@ button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 #rot .ph{width:56px;height:96px;border:4px solid var(--fly);border-radius:12px;box-shadow:0 0 18px var(--fly);animation:turn 2.2s ease-in-out infinite}
 @keyframes turn{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(90deg)}100%{transform:rotate(0)}}
 @media (prefers-reduced-motion:reduce){#rot .ph{animation:none;transform:rotate(90deg)}}
-@media (pointer:coarse) and (orientation:portrait){body:not(.portrait-ok) #rot{display:flex;position:fixed;inset:0;z-index:40;background:var(--deep);flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:24px}#rot p{font:800 24px/1.2 'Baloo 2',sans-serif;margin:0;max-width:300px}}
-@media (pointer:coarse) and (orientation:landscape){
- html,body{height:100%;overflow:hidden;overscroll-behavior:none}
- body{background:#061314}
- .wrap{max-width:none;height:100dvh;padding:0;display:flex;align-items:center;justify-content:center}
- .stage{width:min(100vw,calc(100dvh*10/7));min-width:0;border-radius:0;border:0;box-shadow:none}
- header{position:fixed;z-index:5;top:calc(max(8px,env(safe-area-inset-top)) + 54px);right:max(8px,env(safe-area-inset-right));margin:0;display:block;width:136px}
- header>div:first-child{display:none}
- .stats{display:grid;grid-template-columns:1fr 1fr;gap:5px}
- .stats div{min-width:0;padding:3px 4px;border-radius:10px;background:rgba(6,19,20,.72);backdrop-filter:blur(4px)}.stats div:last-child{grid-column:span 2}
- .stats b{font-size:14px;line-height:1.1}.stats small{font-size:11px;line-height:1.1;display:block}
- #lives i{width:7px;height:7px;margin:0 1px}
- .prog{position:fixed;z-index:5;right:max(8px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 178px);width:136px;margin:0;gap:4px 6px}
- .bar{flex-basis:100%;height:8px}#pct{font-size:13px;text-shadow:0 1px 3px #000}
- .pw span{font-size:11px;padding:1px 7px}
- .below{margin:0}.keys,#mute,.note,#fsBtn{display:none}
- .pad{position:fixed;z-index:5;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px);gap:4px}
- .pad button{background:rgba(6,19,20,.5);backdrop-filter:blur(4px);min-height:0}
- .fin{top:auto;left:auto;bottom:max(10px,env(safe-area-inset-bottom));right:max(10px,env(safe-area-inset-right))}
- .pb{top:max(8px,env(safe-area-inset-top))}#pauseBtn{right:max(8px,env(safe-area-inset-right))}#exitBtn{right:calc(max(8px,env(safe-area-inset-right)) + 50px)!important}
- .ov{padding:10px}.card{padding:14px 18px}.card h2{font-size:26px;margin-bottom:6px}.card ul{font-size:14px;margin-bottom:8px}.card p{margin-bottom:8px}.btns{gap:8px}
+@media (orientation:portrait){
+ html.touch body:not(.portrait-ok) #rot{display:flex;position:fixed;inset:0;z-index:40;background:var(--deep);flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:24px}
+ html.touch #rot p{font:800 24px/1.2 'Baloo 2',sans-serif;margin:0;max-width:300px}
+}
+@media (orientation:landscape){
+ html.touch,html.touch body{height:100%;overflow:hidden;overscroll-behavior:none}
+ html.touch body{background:#061314}
+ html.touch .wrap{max-width:none;height:100dvh;padding:0;display:flex;align-items:center;justify-content:center}
+ html.touch .stage{width:min(100vw,calc(100dvh*10/7));min-width:0;border-radius:0;border:0;box-shadow:none}
+ html.touch header{position:fixed;z-index:5;top:calc(max(8px,env(safe-area-inset-top)) + 54px);right:max(8px,env(safe-area-inset-right));margin:0;display:block;width:136px}
+ html.touch header>div:first-child{display:none}
+ html.touch .stats{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ html.touch .stats div{min-width:0;padding:3px 4px;border-radius:10px;background:rgba(6,19,20,.72);backdrop-filter:blur(4px)}
+ html.touch .stats div:last-child{grid-column:span 2}
+ html.touch .stats b{font-size:14px;line-height:1.1}
+ html.touch .stats small{font-size:11px;line-height:1.1;display:block}
+ html.touch #lives i{width:7px;height:7px;margin:0 1px}
+ html.touch .prog{position:fixed;z-index:5;right:max(8px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 178px);width:136px;margin:0;gap:4px 6px}
+ html.touch .bar{flex-basis:100%;height:8px}
+ html.touch #pct{font-size:13px;text-shadow:0 1px 3px #000}
+ html.touch .pw span{font-size:11px;padding:1px 7px}
+ html.touch .below{margin:0}
+ html.touch .keys,html.touch #mute,html.touch .note,html.touch #fsBtn{display:none}
+ html.touch .pad{position:fixed;z-index:5;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px);gap:4px}
+ html.touch .pad button{background:rgba(6,19,20,.5);backdrop-filter:blur(4px);min-height:0}
+ html.touch .fin{top:auto;left:auto;bottom:max(10px,env(safe-area-inset-bottom));right:max(10px,env(safe-area-inset-right))}
+ html.touch .pb{top:max(8px,env(safe-area-inset-top))}
+ html.touch #pauseBtn{right:max(8px,env(safe-area-inset-right))}
+ html.touch #exitBtn{right:calc(max(8px,env(safe-area-inset-right)) + 50px)!important}
+ html.touch .ov{padding:10px}
+ html.touch .card{padding:14px 18px}
+ html.touch .card h2{font-size:26px;margin-bottom:6px}
+ html.touch .card ul{font-size:14px;margin-bottom:8px}
+ html.touch .card p{margin-bottom:8px}
+ html.touch .btns{gap:8px}
+
 }
 .note{color:var(--dim);font-size:13px;text-align:center;margin:14px 0 0}
-@media (pointer:coarse){.pad{display:grid}.keys{display:none}.below{justify-content:center}}
+html.touch .pad{display:grid}
+ html.touch .keys{display:none}
+ html.touch .below{justify-content:center}
 @media (max-width:600px){.stage{width:100%}header{align-items:flex-start}.stats div{min-width:56px;padding:3px 8px}.setgrid{grid-template-columns:1fr}#prev{grid-row:1;margin:0 auto}}
 </style></head><body>
 <div class="wrap">
@@ -116,6 +133,7 @@ button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 <div id="rot" role="dialog" aria-label="Cihazını yan çevir"><div class="ph"></div><p>Daha iyi oynamak için cihazını yan çevir</p><button class="alt" id="rotOk">Yine de dikey oyna</button></div>
 <script>
 {
+if(matchMedia('(pointer:coarse)').matches||(navigator.maxTouchPoints>0&&matchMedia('(hover:none)').matches)||window.Capacitor)document.documentElement.classList.add('touch');
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d'),ov=$('#ov');
 const GW=120,GH=84,N=GW*GH,TARGET=75,D4=[[1,0],[0,1],[-1,0],[0,-1]];
@@ -387,7 +405,7 @@ let exitFrom='play',prevOv=null;
 function exitCard(from){exitFrom=from;prevOv=ov.classList.contains('on')?[ov.innerHTML,ov.classList.contains('low')]:null;if(state==='play')state='pause';show(`<h2>Oyundan çıkılsın mı?</h2><p>Bu oyundaki ilerlemen kaybolur. Rekorun kayıtlı kalır.</p><div class="btns"><button class="go" data-act="cancel">Hayır, devam et</button><button class="alt" data-act="quit">Evet, çık</button></div>`)}
 function bye(){state='menu';show(`<h2>Görüşmek üzere!</h2><p>Bahçe seni bekleyecek. Bu sekmeyi kapatabilir ya da yeniden başlayabilirsin.</p><p>Rekorun: <b>${best.toLocaleString('tr-TR')}</b></p><div class="btns"><button class="go" data-act="menu">Ana menüye dön</button></div>`)}
 const isApp=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
-const coarse=matchMedia('(pointer:coarse)');
+const coarse={get matches(){return document.documentElement.classList.contains('touch')}};
 function lockLand(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
 function goFull(force){if(isApp||(!force&&!coarse.matches)||document.fullscreenElement||document.webkitFullscreenElement)return;try{const el=document.documentElement,p=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):el.webkitRequestFullscreen&&el.webkitRequestFullscreen();if(p&&p.then)p.then(lockLand).catch(()=>{});else lockLand()}catch(e){}}
 function start(){goFull();level=1;lives=3;score=0;initLevel();state='play';hide()}
@@ -423,8 +441,8 @@ $('#finishBtn').addEventListener('click',()=>{$('#finishBtn').blur();if(state===
 $('#fsBtn').addEventListener('click',()=>{$('#fsBtn').blur();if(document.fullscreenElement||document.webkitFullscreenElement){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}else goFull(true)});
 if(isApp)$('#fsBtn').hidden=true;
 $('#rotOk').addEventListener('click',()=>document.body.classList.add('portrait-ok'));
-const portrait=matchMedia('(pointer:coarse) and (orientation:portrait)');
-(portrait.addEventListener?portrait.addEventListener.bind(portrait,'change'):portrait.addListener.bind(portrait))(()=>{if(portrait.matches&&state==='play'&&!document.body.classList.contains('portrait-ok'))pause()});
+const portrait=matchMedia('(orientation:portrait)');
+(portrait.addEventListener?portrait.addEventListener.bind(portrait,'change'):portrait.addListener.bind(portrait))(()=>{if(portrait.matches&&coarse.matches&&state==='play'&&!document.body.classList.contains('portrait-ok'))pause()});
 $('#pauseBtn').addEventListener('click',()=>{pause();$('#pauseBtn').blur()});
 $('#exitBtn').addEventListener('click',()=>{$('#exitBtn').blur();if(state==='play')exitCard('play');else if(state==='pause')exitCard('pause');else if(state==='over'||state==='clear')exitCard('end')});
 $('#mute').addEventListener('click',()=>{cfg.sound=!cfg.sound;applyCfg()});

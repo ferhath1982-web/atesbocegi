@@ -36,6 +36,10 @@ jobs:
           # Uygulama ikonu
           cp -r android-overrides/res/. android/app/src/main/res/
           npx cap sync android
+      - name: Sabit test imzası (güncellemeler eskisinin üzerine kurulsun)
+        run: |
+          mkdir -p ~/.android
+          cp android-overrides/debug.keystore ~/.android/debug.keystore
       - name: APK derle
         working-directory: android
         run: |
