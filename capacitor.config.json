@@ -1,0 +1,6 @@
+{
+  "appId": "com.atesbocegi.oyun",
+  "appName": "Ateşböceği",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0c2224" }
+}

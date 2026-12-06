@@ -1,0 +1,61 @@
+name: APK ve web sürümü
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Bağımlılıkları kur
+        run: npm install
+      - name: Android projesini oluştur
+        run: |
+          npx cap add android
+          npx cap sync android
+      - name: APK derle
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../atesbocegi.apk
+      - name: APK'yı yükle (Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: atesbocegi-apk
+          path: atesbocegi.apk
+      - name: Telefondan indirilebilir sürüm yayınla
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: surum-${{ github.run_number }}
+          name: Ateşböceği sürüm ${{ github.run_number }}
+          body: Telefondan atesbocegi.apk dosyasını indirip kur.
+          files: atesbocegi.apk
+
+  web:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+      - uses: actions/deploy-pages@v4
