@@ -33,6 +33,8 @@ jobs:
           grep -q 'sensorLandscape' $M
           # Tam ekran ve ekranı açık tutma
           cp android-overrides/MainActivity.java android/app/src/main/java/com/atesbocegi/oyun/MainActivity.java
+          # Uygulama ikonu
+          cp -r android-overrides/res/. android/app/src/main/res/
           npx cap sync android
       - name: APK derle
         working-directory: android
