@@ -27,6 +27,12 @@ jobs:
       - name: Android projesini oluştur
         run: |
           npx cap add android
+          # Yatay ekran kilidi
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="sensorLandscape"/' $M
+          grep -q 'sensorLandscape' $M
+          # Tam ekran ve ekranı açık tutma
+          cp android-overrides/MainActivity.java android/app/src/main/java/com/atesbocegi/oyun/MainActivity.java
           npx cap sync android
       - name: APK derle
         working-directory: android
